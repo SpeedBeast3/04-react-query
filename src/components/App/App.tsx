@@ -31,9 +31,9 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (query === "" || isLoading || isError || isSuccess) return;
+    if (query === "" || isLoading || isError) return;
 
-    if (data.results.length === 0) {
+    if (isSuccess && data.results.length === 0) {
       toast.error("No movies found for your request");
     }
   }, [data, isLoading, isError, query]);
