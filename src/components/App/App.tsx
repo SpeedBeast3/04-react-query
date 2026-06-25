@@ -22,6 +22,7 @@ export default function App() {
     data = { results: [], total_pages: 1 },
     isLoading,
     isError,
+    isSuccess,
   } = useQuery({
     queryKey: ["movies", query, currentPage],
     queryFn: () => fetchMovies(query, currentPage),
@@ -30,7 +31,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (query === "" || isLoading || isError) return;
+    if (query === "" || isLoading || isError || isSuccess) return;
 
     if (data.results.length === 0) {
       toast.error("No movies found for your request");
@@ -49,6 +50,7 @@ export default function App() {
 
   function onSubmit(query: string) {
     setQuery(query);
+    setCurrentPage(1);
   }
 
   return (
@@ -62,8 +64,8 @@ export default function App() {
         <>
           <MovieGrid movies={data.results} onSelect={openModal} />
           <Pagination
-            totalPages={data.total_pages}
-            currentPage={currentPage}
+            pageCount={data.total_pages}
+            forcePage={currentPage}
             onPageChange={setCurrentPage}
           />
         </>
